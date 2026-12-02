@@ -1,11 +1,11 @@
 
 {
-  "id": "/nguyenbaviet_Tieudoan2_sudoan7/",
-  "name": "Phòng Hồ Chí Minh - Tiểu đoàn 2",
-  "short_name": "Tiểu đoàn 2",
-  "description": "Ứng dụng Phòng Hồ Chí Minh - Tiểu đoàn 2",
-  "start_url": "/nguyenbaviet_Tieudoan2_sudoan7/",
-  "scope": "/nguyenbaviet_Tieudoan2_sudoan7/",
+  "id": "/BCHQuanSuDaNang/",
+  "name": "BCHQuanSuDaNang",
+  "short_name": "BCHQuanSuDaNang",
+  "description": "BCHQuanSuDaNang",
+  "start_url": "/BCHQuanSuDaNang/",
+  "scope": "/BCHQuanSuDaNang/",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#ffffff",
