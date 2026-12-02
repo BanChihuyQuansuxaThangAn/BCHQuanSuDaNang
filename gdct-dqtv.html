@@ -1,0 +1,729 @@
+﻿
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#123d2b">
+<title>Giáo dục dân quân tự vệ</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+ font-family:"Segoe UI",Arial,sans-serif;
+ color:#183b2c;
+ min-height:100vh;
+ background:
+ linear-gradient(rgba(230,240,229,.83),rgba(230,240,229,.88)),
+ url("background.jpg") center/cover fixed;
+}
+
+button,input,select{font:inherit}
+
+header{
+ background:linear-gradient(135deg,#123d2b,#286344);
+ color:white;
+ padding:30px 18px;
+ text-align:center;
+ border-bottom:4px solid #d5b65e;
+ box-shadow:0 5px 20px #173c2930;
+}
+
+.header-icon{font-size:40px;margin-bottom:8px}
+header h1{font-size:25px;letter-spacing:1px}
+header p{margin-top:8px;color:#e4eee5;font-size:14px}
+
+.container{
+ max-width:1200px;
+ margin:25px auto;
+ padding:0 16px;
+}
+
+.topbar{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:12px;
+ margin-bottom:22px;
+}
+
+.back,.admin-btn{
+ padding:11px 17px;
+ border-radius:9px;
+ text-decoration:none;
+ border:0;
+ cursor:pointer;
+ font-weight:700;
+}
+
+.back{background:#24543d;color:white}
+.admin-btn{background:#d5b65e;color:#263d2c}
+
+.intro{
+ background:#ffffffdc;
+ border-radius:16px;
+ padding:23px;
+ border-left:5px solid #c9a64d;
+ box-shadow:0 5px 18px #204b3210;
+ margin-bottom:24px;
+}
+
+.intro h2{color:#17452f;font-size:21px}
+.intro p{margin-top:9px;line-height:1.7;color:#536b59}
+
+.stats{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:15px;
+ margin-bottom:25px;
+}
+
+.stat{
+ background:#ffffffeb;
+ border-radius:14px;
+ padding:18px;
+ text-align:center;
+ box-shadow:0 5px 16px #204b3210;
+}
+
+.stat-icon{font-size:27px}
+.stat strong{
+ display:block;
+ font-size:25px;
+ color:#24543d;
+ margin-top:7px;
+}
+.stat span{font-size:13px;color:#68796c}
+
+.section-title{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:10px;
+ margin-bottom:17px;
+}
+
+.section-title h2{font-size:21px;color:#17452f}
+
+.search-area{
+ display:flex;
+ flex-wrap:wrap;
+ gap:10px;
+ margin-bottom:20px;
+}
+
+.search-area input,.search-area select{
+ padding:12px 14px;
+ border:1px solid #cbd8cc;
+ border-radius:9px;
+ background:white;
+ outline:none;
+}
+
+.search-area input{flex:1;min-width:180px}
+.search-area select{min-width:180px}
+
+.cards{
+ display:grid;
+ grid-template-columns:repeat(auto-fill,minmax(245px,1fr));
+ gap:18px;
+}
+
+.lesson{
+ background:#ffffffed;
+ border-radius:15px;
+ overflow:hidden;
+ box-shadow:0 5px 18px #204b3212;
+ border:1px solid #e2e9e1;
+ transition:.25s;
+}
+
+.lesson:hover{
+ transform:translateY(-4px);
+ box-shadow:0 10px 25px #204b3225;
+}
+
+.lesson-head{
+ background:linear-gradient(135deg,#24543d,#397c51);
+ color:white;
+ padding:20px;
+ text-align:center;
+}
+
+.lesson-head .file-icon{font-size:38px}
+.lesson-body{padding:17px}
+
+.lesson h3{
+ font-size:16px;
+ line-height:1.5;
+ min-height:48px;
+ color:#214632;
+ overflow-wrap:anywhere;
+}
+
+.category-tag{
+ display:inline-block;
+ margin:10px 0;
+ padding:5px 10px;
+ border-radius:20px;
+ background:#e6f1e7;
+ color:#286344;
+ font-size:12px;
+ font-weight:700;
+}
+
+.lesson-info{
+ color:#718075;
+ font-size:12px;
+ margin:5px 0 14px;
+}
+
+.actions{
+ display:flex;
+ gap:8px;
+ flex-wrap:wrap;
+}
+
+.actions a,.actions button{
+ flex:1;
+ text-align:center;
+ padding:9px 7px;
+ border-radius:7px;
+ border:0;
+ text-decoration:none;
+ font-size:13px;
+ font-weight:700;
+ cursor:pointer;
+}
+
+.view-btn{background:#24543d;color:white}
+.download-btn{background:#e7f0e7;color:#24543d}
+.delete-btn{background:#fae7e5;color:#b13b32}
+
+.empty{
+ grid-column:1/-1;
+ text-align:center;
+ padding:45px 15px;
+ color:#758578;
+ background:#ffffffbd;
+ border-radius:14px;
+}
+
+.empty div{font-size:40px;margin-bottom:10px}
+
+footer{
+ text-align:center;
+ padding:25px 15px;
+ margin-top:35px;
+ background:#163e2c;
+ color:#dce9dd;
+ font-size:13px;
+ line-height:1.8;
+}
+
+/* MODAL */
+.modal{
+ display:none;
+ position:fixed;
+ inset:0;
+ background:#0009;
+ z-index:100;
+ align-items:center;
+ justify-content:center;
+ padding:15px;
+}
+
+.modal.show{display:flex}
+
+.modal-box{
+ background:white;
+ border-radius:16px;
+ width:100%;
+ max-width:480px;
+ padding:23px;
+ max-height:90vh;
+ overflow-y:auto;
+}
+
+.modal-box h2{color:#24543d;margin-bottom:18px}
+
+.field{margin-bottom:15px}
+.field label{
+ display:block;
+ font-weight:700;
+ font-size:14px;
+ margin-bottom:7px;
+}
+
+.field input,.field select{
+ width:100%;
+ padding:12px;
+ border:1px solid #cbd8cc;
+ border-radius:8px;
+ outline:none;
+}
+
+.file-label{
+ display:block;
+ padding:22px;
+ text-align:center;
+ border:2px dashed #9bb6a0;
+ border-radius:10px;
+ background:#f5faf5;
+ cursor:pointer;
+ color:#24543d;
+}
+
+.file-label span{font-size:30px;display:block;margin-bottom:8px}
+
+.modal-actions{
+ display:flex;
+ gap:10px;
+ margin-top:18px;
+}
+
+.modal-actions button{
+ flex:1;
+ padding:12px;
+ border:0;
+ border-radius:8px;
+ cursor:pointer;
+ font-weight:700;
+}
+
+.submit-btn{background:#24543d;color:white}
+.cancel-btn{background:#e9eee9;color:#405747}
+
+#message{
+ font-size:13px;
+ margin-top:12px;
+ color:#24543d;
+ line-height:1.5;
+}
+
+#viewer{
+ width:100%;
+ height:75vh;
+ border:0;
+ border-radius:8px;
+ background:#f3f3f3;
+}
+
+@media(max-width:600px){
+ header h1{font-size:20px}
+ .stats{gap:8px}
+ .stat{padding:13px 5px}
+ .stat strong{font-size:20px}
+ .stat span{font-size:11px}
+ .cards{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="header-icon"></div>
+ <h1>GIÁO DỤC DÂN QUÂN TỰ VỆ</h1>
+ <p>PHÒNG HỌC ĐIỆN TỬ – BAN CHỈ HUY QUÂN SỰ</p>
+</header>
+
+<main class="container">
+
+ <div class="topbar">
+  <a href="gdct-co-ban.html" class="back">⏪ Quay lại thư viện</a>
+  <button class="admin-btn" onclick="openLogin()">🔐 Quản trị bài giảng</button>
+ </div>
+
+ <div class="intro">
+  <h2>📚 KHO HỌC LIỆU ĐIỆN TỬ</h2>
+  <p>
+   Hệ thống tập hợp các bài giảng, tài liệu học tập và
+   nghiên cứu phục vụ công tác giáo dục chính trị, pháp luật,
+   huấn luyện quân sự và hoạt động của lực lượng dân quân tự vệ.
+   Cán bộ, chiến sĩ có thể tra cứu, xem và tải tài liệu
+   phục vụ học tập, nghiên cứu.
+  </p>
+ </div>
+
+ <div class="stats">
+  <div class="stat">
+   <div class="stat-icon">📚</div>
+   <strong id="total">0</strong>
+   <span>Bài giảng</span>
+  </div>
+  <div class="stat">
+   <div class="stat-icon">📂</div>
+   <strong id="categories">0</strong>
+   <span>Chuyên mục</span>
+  </div>
+  <div class="stat">
+   <div class="stat-icon">⬇️</div>
+   <strong>24/7</strong>
+   <span>Truy cập tài liệu</span>
+  </div>
+ </div>
+
+ <div class="section-title">
+  <h2>📖 DANH SÁCH BÀI GIẢNG</h2>
+  <button class="admin-btn" id="addBtn" style="display:none"
+   onclick="openUpload()">＋ Thêm bài giảng</button>
+ </div>
+
+ <div class="search-area">
+  <input id="search" placeholder="🔍 Tìm kiếm bài giảng..."
+   oninput="render()">
+
+  <select id="filter" onchange="render()">
+   <option value="">Tất cả chuyên mục</option>
+   <option>Giáo dục chính trị</option>
+   <option>Giáo dục pháp luật</option>
+   <option>Quốc phòng - an ninh</option>
+   <option>Quân sự địa phương</option>
+   <option>Huấn luyện quân sự</option>
+   <option>Kỹ thuật chiến đấu</option>
+   <option>Chuyên đề khác</option>
+  </select>
+ </div>
+
+ <div class="cards" id="cards">
+  <div class="empty">
+   <div>⏳</div>
+   Đang tải danh sách bài giảng...
+  </div>
+ </div>
+
+</main>
+
+<footer>
+ <strong>GIÁO DỤC DÂN QUÂN TỰ VỆ</strong><br>
+ Học tập, rèn luyện, nâng cao nhận thức và trình độ sẵn sàng thực hiện nhiệm vụ.
+</footer>
+
+<!-- ĐĂNG NHẬP -->
+<div class="modal" id="loginModal">
+ <div class="modal-box">
+  <h2>🔐 ĐĂNG NHẬP QUẢN TRỊ</h2>
+  <div class="field">
+   <label>Mật khẩu quản trị</label>
+   <input type="password" id="password"
+    placeholder="Nhập mật khẩu">
+  </div>
+  <div class="modal-actions">
+   <button class="submit-btn" onclick="login()">Đăng nhập</button>
+   <button class="cancel-btn" onclick="closeModal('loginModal')">Đóng</button>
+  </div>
+  <p id="loginMessage"></p>
+ </div>
+</div>
+
+<!-- THÊM BÀI GIẢNG -->
+<div class="modal" id="uploadModal">
+ <div class="modal-box">
+  <h2>＋ THÊM BÀI GIẢNG</h2>
+
+  <div class="field">
+   <label>Tên bài giảng</label>
+   <input id="lessonName" placeholder="Nhập tên bài giảng">
+  </div>
+
+  <div class="field">
+   <label>Chuyên mục</label>
+   <select id="lessonCategory">
+    <option>Giáo dục chính trị</option>
+    <option>Giáo dục pháp luật</option>
+    <option>Quốc phòng - an ninh</option>
+    <option>Quân sự địa phương</option>
+    <option>Huấn luyện quân sự</option>
+    <option>Kỹ thuật chiến đấu</option>
+    <option>Chuyên đề khác</option>
+   </select>
+  </div>
+
+  <div class="field">
+   <label>Tệp bài giảng (tối đa 50 MB)</label>
+   <label class="file-label" for="lessonFile">
+    <span>📁</span>
+    Chọn tài liệu từ thiết bị
+    <small id="fileName">Chưa chọn tệp</small>
+   </label>
+   <input type="file" id="lessonFile"
+    accept=".pdf,.doc,.docx,.ppt,.pptx,.mp4,.jpg,.jpeg,.png"
+    hidden onchange="showFile()">
+  </div>
+
+  <div class="modal-actions">
+   <button class="submit-btn" id="uploadButton"
+    onclick="upload()">Tải lên</button>
+   <button class="cancel-btn"
+    onclick="closeModal('uploadModal')">Đóng</button>
+  </div>
+  <p id="message"></p>
+ </div>
+</div>
+
+<!-- XEM TÀI LIỆU -->
+<div class="modal" id="viewerModal">
+ <div class="modal-box" style="max-width:950px">
+  <div class="section-title">
+   <h2 id="viewerTitle">Xem bài giảng</h2>
+   <button class="cancel-btn"
+    onclick="closeModal('viewerModal')">✕ Đóng</button>
+  </div>
+  <iframe id="viewer"></iframe>
+ </div>
+</div>
+
+<script>
+/* THAY BẰNG URL GOOGLE APPS SCRIPT SAU KHI TRIỂN KHAI */
+const API_URL = "https://script.google.com/macros/s/AKfycbxpAXLysYb9upLnqiryGuo6TVYOC-vg23GE6MqEdBTO_4yelhKqz7aqPMRRgLEA4B8V/exec";
+
+let lessons = [];
+let adminToken = sessionStorage.getItem("dqtv_admin") || "";
+
+function request(data) {
+ return fetch(API_URL,{
+  method:"POST",
+  body:JSON.stringify(data)
+ }).then(r=>r.json());
+}
+
+/* TẢI DANH SÁCH */
+function loadData() {
+ const callback = "dqtvCallback";
+
+ window[callback] = function(data) {
+  lessons = data.items || [];
+  updateStats();
+  render();
+  delete window[callback];
+ };
+
+ const script = document.createElement("script");
+ script.src = API_URL + "?action=list&callback=" + callback;
+ script.onerror = function() {
+  document.getElementById("cards").innerHTML =
+   '<div class="empty">Không thể kết nối máy chủ. Vui lòng tải lại trang.</div>';
+ };
+ document.body.appendChild(script);
+}
+
+/* THỐNG KÊ */
+function updateStats() {
+ document.getElementById("total").textContent = lessons.length;
+
+ const cats = new Set(lessons.map(x=>x.category));
+ document.getElementById("categories").textContent = cats.size;
+}
+
+/* ICON THEO LOẠI TỆP */
+function getIcon(type) {
+ if(type.includes("pdf")) return "📕";
+ if(type.includes("word") || type.includes("document")) return "📘";
+ if(type.includes("presentation") || type.includes("powerpoint")) return "📙";
+ if(type.includes("video")) return "🎬";
+ if(type.includes("image")) return "🖼️";
+ return "📄";
+}
+
+/* HIỂN THỊ BÀI GIẢNG */
+function render() {
+ const keyword = document.getElementById("search").value.toLowerCase();
+ const category = document.getElementById("filter").value;
+
+ const filtered = lessons.filter(x=>
+  x.name.toLowerCase().includes(keyword) &&
+  (!category || x.category === category)
+ );
+
+ const box = document.getElementById("cards");
+
+ if(!filtered.length) {
+  box.innerHTML = '<div class="empty"><div>📂</div>Chưa có bài giảng phù hợp.</div>';
+  return;
+ }
+
+ box.innerHTML = filtered.map(x=>`
+  <article class="lesson">
+   <div class="lesson-head">
+    <div class="file-icon">${getIcon(x.type)}</div>
+    <div>HỌC LIỆU ĐIỆN TỬ</div>
+   </div>
+   <div class="lesson-body">
+    <h3>${escapeHTML(x.name)}</h3>
+    <span class="category-tag">${escapeHTML(x.category)}</span>
+    <div class="lesson-info">
+     📅 ${new Date(x.date).toLocaleDateString("vi-VN")}
+     · ${formatSize(x.size)}
+    </div>
+    <div class="actions">
+     <button class="view-btn" onclick="viewLesson('${x.driveId}','${escapeJS(x.name)}')">👁 Xem</button>
+     <a class="download-btn" href="${x.download}" target="_blank" rel="noopener">⬇ Tải về</a>
+     ${adminToken ? `<button class="delete-btn" onclick="deleteLesson('${x.id}')">🗑 Xóa</button>` : ""}
+    </div>
+   </div>
+  </article>
+ `).join("");
+}
+
+function escapeHTML(s) {
+ return String(s).replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",
+  '"':"&quot;","'":"&#39;"
+ })[c]);
+}
+
+function escapeJS(s) {
+ return String(s).replace(/\\/g,"\\\\").replace(/'/g,"\\'").replace(/\r?\n/g," ");
+}
+
+function formatSize(n) {
+ if(n<1024) return n+" B";
+ if(n<1048576) return (n/1024).toFixed(1)+" KB";
+ return (n/1048576).toFixed(1)+" MB";
+}
+
+/* ĐĂNG NHẬP */
+function openLogin() {
+ document.getElementById("loginMessage").textContent="";
+ document.getElementById("password").value="";
+ document.getElementById("loginModal").classList.add("show");
+}
+
+async function login() {
+ const password = document.getElementById("password").value;
+ if(!password) return;
+
+ try {
+  const r = await request({action:"login",password});
+
+  if(!r.success) {
+   document.getElementById("loginMessage").textContent=r.message;
+   return;
+  }
+
+  adminToken=r.token;
+  sessionStorage.setItem("dqtv_admin",adminToken);
+  closeModal("loginModal");
+  document.getElementById("addBtn").style.display="inline-block";
+  render();
+ } catch(e) {
+  document.getElementById("loginMessage").textContent="Không thể kết nối máy chủ.";
+ }
+}
+
+/* THÊM BÀI GIẢNG */
+function openUpload() {
+ document.getElementById("lessonName").value="";
+ document.getElementById("lessonFile").value="";
+ document.getElementById("fileName").textContent="Chưa chọn tệp";
+ document.getElementById("message").textContent="";
+ document.getElementById("uploadModal").classList.add("show");
+}
+
+function showFile() {
+ const f=document.getElementById("lessonFile").files[0];
+ document.getElementById("fileName").textContent=f ? f.name : "Chưa chọn tệp";
+}
+
+async function upload() {
+ const name=document.getElementById("lessonName").value.trim();
+ const category=document.getElementById("lessonCategory").value;
+ const file=document.getElementById("lessonFile").files[0];
+ const msg=document.getElementById("message");
+ const btn=document.getElementById("uploadButton");
+
+ if(!name || !file) {
+  msg.textContent="Vui lòng nhập tên và chọn tệp bài giảng.";
+  return;
+ }
+
+ if(file.size>50*1024*1024) {
+  msg.textContent="Tệp vượt quá dung lượng 15 MB.";
+  return;
+ }
+
+ btn.disabled=true;
+ btn.textContent="Đang tải lên...";
+ msg.textContent="Đang xử lý tài liệu...";
+
+ try {
+  const base64=await new Promise((resolve,reject)=>{
+   const reader=new FileReader();
+   reader.onload=()=>resolve(reader.result.split(",")[1]);
+   reader.onerror=reject;
+   reader.readAsDataURL(file);
+  });
+
+  const r=await request({
+   action:"upload",
+   token:adminToken,
+   name:file.name,
+   category:category,
+   mimeType:file.type,
+   base64:base64
+  });
+
+  if(!r.success) throw new Error(r.message);
+
+  msg.textContent="Đã tải bài giảng lên thành công!";
+  await new Promise(resolve=>setTimeout(resolve,700));
+  closeModal("uploadModal");
+  loadData();
+
+ } catch(e) {
+  msg.textContent=e.message || "Có lỗi khi tải tài liệu.";
+ } finally {
+  btn.disabled=false;
+  btn.textContent="Tải lên";
+ }
+}
+
+/* XÓA BÀI GIẢNG */
+async function deleteLesson(id) {
+ if(!confirm("Bạn có chắc chắn muốn xóa bài giảng này không?")) return;
+
+ try {
+  const r=await request({
+   action:"delete",
+   token:adminToken,
+   id:id
+  });
+
+  if(!r.success) throw new Error(r.message);
+
+  alert("Đã xóa bài giảng.");
+  loadData();
+ } catch(e) {
+  alert(e.message || "Không thể xóa bài giảng.");
+ }
+}
+
+/* XEM TÀI LIỆU */
+function viewLesson(id,name) {
+ document.getElementById("viewerTitle").textContent=name;
+ document.getElementById("viewer").src=
+  "https://drive.google.com/file/d/"+id+"/preview";
+ document.getElementById("viewerModal").classList.add("show");
+}
+
+function closeModal(id) {
+ document.getElementById(id).classList.remove("show");
+
+ if(id==="viewerModal") {
+  document.getElementById("viewer").src="";
+ }
+}
+
+if(adminToken) {
+ document.getElementById("addBtn").style.display="inline-block";
+}
+
+loadData();
+</script>
+
+</body>
+</html>
